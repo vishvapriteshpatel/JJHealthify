@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductGrid from '../../components/ProductGrid';
+import { CATEGORIES } from '../../data/products';
+
+export async function getStaticPaths() {
+  return [
+    { params: { category: 'mamra' } },
+    { params: { category: 'millets' } },
+    { params: { category: 'khakra' } },
+    { params: { category: 'snacks' } },
+  ];
+}
+
+const { category } = Astro.params;
+const categoryInfo = CATEGORIES.find((c) => c.id === category);
+const categoryName = categoryInfo ? categoryInfo.name : 'Healthy Snacks';
+
+const categoryDescriptions: Record<string, string> = {
+  mamra:   'Shop our premium collection of crispy, roasted, and spiced mamra (puffed rice). Freshly packed, guilt-free snacking.',
+  millets: 'Browse healthy organic millet flakes (bajra) and nutrient-dense stone-ground ragi flour. High-fiber and gluten-free.',
+  khakra:  'Discover traditional whole wheat hand-pressed khakras. Crispy thin flatbreads in delicious methi and spiced masala flavors.',
+  snacks:  'Enjoy crunchy roasted multi-grain mixes and crispy baked beetroot chips. Healthy tea-time snacks delivered to your door.',
+};
+
+const categoryEmojis: Record<string, string> = {
+  mamra: '🍚', millets: '🌾', khakra: '🫓', snacks: '🥜'
+};
+
+const seoDescription = categoryDescriptions[category] ?? `Browse our premium selection of healthy ${categoryName}.`;
+---
+
+<Layout
+  title={`Buy Premium ${categoryName} Online – JJ Healthify`}
+  description={seoDescription}
+>
+  <!-- Product grid filtered to this category, no home sections -->
+  <ProductGrid client:load initialCategory={category} showSections={false} />
+</Layout>

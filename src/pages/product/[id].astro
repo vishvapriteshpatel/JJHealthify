@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductDetailClient from '../../components/ProductDetailClient';
+import { PRODUCTS } from '../../data/products';
+
+export async function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { id: p.id } }));
+}
+
+const { id } = Astro.params;
+const product = PRODUCTS.find((p) => p.id === id);
+if (!product) return Astro.redirect('/');
+
+// Related: same category, exclude current
+const related = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
+// If fewer than 4, pad from other categories
+if (related.length < 4) {
+  const others = PRODUCTS.filter((p) => p.id !== product.id && !related.includes(p));
+  related.push(...others.slice(0, 4 - related.length));
+}
+---
+
+<Layout
+  title={`${product.name} – JJ Healthify`}
+  description={product.description}
+>
+  <!-- Breadcrumb -->
+  <div class="bg-parchment border-b border-stone-200 py-3 px-4 sm:px-6 lg:px-8">
+    <nav class="mx-auto max-w-7xl flex items-center gap-2 text-xs text-stone-500">
+      <a href="/" class="hover:text-leaf-600 transition-colors font-medium">Home</a>
+      <span>/</span>
+      <a href={`/category/${product.category}`} class="hover:text-leaf-600 transition-colors font-medium capitalize">
+        {product.category}
+      </a>
+      <span>/</span>
+      <span class="text-ink font-semibold truncate">{product.name}</span>
+    </nav>
+  </div>
+
+  <!-- Interactive product detail (React island) -->
+  <ProductDetailClient client:load product={product} />
+
+  <!-- Related Products -->
+  {related.length > 0 && (
+    <section class="bg-parchment py-14 border-t border-stone-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf-600 mb-1">You may also like</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Related Products</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-2 md:grid-cols-4">
+          {related.map((p) => (
+            <a
+              href={`/product/${p.id}`}
+              class="group flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-leaf-300 hover:shadow-lg transition-all duration-300"
+            >
+              <div class="bg-parchment p-4 aspect-square flex items-center justify-center">
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  loading="lazy"
+                  class="h-full w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                  style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.07))"
+                />
+              </div>
+              <div class="p-3">
+                <p class="font-display text-sm font-semibold text-ink line-clamp-2 group-hover:text-leaf-700 transition-colors">
+                  {p.name}
+                </p>
+                <p class="mt-1 text-xs font-bold text-leaf-600">From ₹{p.options[0].price}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

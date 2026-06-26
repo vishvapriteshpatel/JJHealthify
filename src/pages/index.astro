@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ProductGrid from '../components/ProductGrid';
+import DeliveryPolicy from '../components/DeliveryPolicy.astro';
+---
+
+<Layout 
+  title="JJ Healthify - Handcrafted Mamra, Millets & Khakra Store"
+  description="Shop premium quality, crisp diet mamra, high-fiber organic bajra flakes, stone-ground ragi flour, and crispy methi khakras. Order easily and checkout directly to WhatsApp."
+>
+  {/* Hero Section */}
+  <Hero />
+
+  {/* Interactive Product Grid & Catalog */}
+  <ProductGrid client:load />
+
+  {/* Delivery & Store Policy */}
+  <DeliveryPolicy />
+</Layout>

@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header';
+import CartDrawer from '../components/CartDrawer';
+import MobileMenu from '../components/MobileMenu';
+import SearchOverlay from '../components/SearchOverlay';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'JJ Healthify – Pure, Wholesome & Healthy Snacks',
+  description = 'Order fresh roasted mamra, organic millets, and hand-pressed khakras from JJ Healthify. Checkout directly to WhatsApp.'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="JJ Healthify" />
+
+    <!-- Google Fonts: Poppins + Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Top announcement bar -->
+    <div class="bg-leaf-600 text-white py-2 px-4 text-[10px] sm:text-xs font-semibold tracking-widest uppercase overflow-hidden whitespace-nowrap">
+      <div class="marquee inline-block">
+        🌿 Free shipping above ₹499 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Order via WhatsApp instantly &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🌿 Free shipping above ₹499 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Order via WhatsApp instantly &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🌿 Free shipping above ₹499 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Order via WhatsApp instantly
+      </div>
+    </div>
+
+    <div class="flex min-h-screen flex-col">
+      <Header client:load />
+      <CartDrawer client:load />
+      <MobileMenu client:load />
+      <SearchOverlay client:load />
+
+      <main class="flex-grow">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+
+    <!-- Anchor-highlight script: runs on every page load -->
+    <script>
+      function highlightAnchor() {
+        const hash = window.location.hash?.slice(1);
+        if (!hash) return;
+        const el = document.getElementById(hash);
+        if (!el) return;
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('product-highlight');
+          setTimeout(() => el.classList.remove('product-highlight'), 2500);
+        }, 400);
+      }
+      document.addEventListener('DOMContentLoaded', highlightAnchor);
+    </script>
+  </body>
+</html>

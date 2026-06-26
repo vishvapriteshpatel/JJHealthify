@@ -1,0 +1,40 @@
+---
+---
+<section id="delivery-policy" class="scroll-mt-20 py-16 sm:py-20 bg-white border-t border-stone-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf-600 mb-2">How We Work</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink">Store & Delivery Policy</h2>
+      <div class="mt-3 mx-auto h-1 w-12 rounded-full bg-leaf-400"></div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {[
+        {
+          emoji: '📦',
+          title: 'Freshly Packed to Order',
+          desc: 'All products are packed only after your order is placed — crisp, fresh, and straight from our kitchen to your door.',
+          bg: 'bg-leaf-50 border-leaf-200'
+        },
+        {
+          emoji: '💬',
+          title: 'Instant WhatsApp Dispatch',
+          desc: 'Your cart converts into a clean order draft. Open WhatsApp, send it, and we confirm your order right away.',
+          bg: 'bg-saffron-50 border-saffron-200'
+        },
+        {
+          emoji: '🚚',
+          title: 'Flexible Delivery',
+          desc: 'Local delivery within 24–48 hrs. Shipping charges are flat-rate or free above ₹499, communicated transparently in chat.',
+          bg: 'bg-earth-100 border-earth-300'
+        },
+      ].map((item) => (
+        <div class={`flex flex-col items-center text-center rounded-2xl border p-8 ${item.bg}`}>
+          <span class="text-4xl mb-4">{item.emoji}</span>
+          <h3 class="font-display text-lg font-semibold text-ink mb-2">{item.title}</h3>
+          <p class="text-sm text-stone-600 font-light leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
